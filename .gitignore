@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.env
+*.log
+.DS_Store
+.idea/
+
+# Ferramentas locais do Claude Code (Impeccable): reinstale com `npx impeccable install`
+/.claude/
+# Flutter (o app/.gitignore cobre o resto)
+app/build/

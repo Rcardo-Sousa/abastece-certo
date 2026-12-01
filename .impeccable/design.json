@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T03:33:38+00:00",
+  "title": "Design System: Abastece Certo",
+  "extensions": {
+    "colorMeta": {
+      "laterite": {
+        "role": "primary",
+        "displayName": "Laterite Red Earth",
+        "canonical": "oklch(48.9% 0.149 33.9)",
+        "tonalRamp": [
+          "#210000",
+          "#4b0500",
+          "#7a1700",
+          "#a4371f",
+          "#c66049",
+          "#dc8e7b",
+          "#f1baad",
+          "#ffe8e1"
+        ]
+      },
+      "laterite-deep": {
+        "role": "primary",
+        "displayName": "Laterite Deep",
+        "tonalRamp": [
+          "#210000",
+          "#4b0500",
+          "#7a1700",
+          "#a4371f",
+          "#c66049",
+          "#dc8e7b",
+          "#f1baad",
+          "#ffe8e1"
+        ]
+      },
+      "laterite-soft": {
+        "role": "primary",
+        "displayName": "Laterite Soft",
+        "tonalRamp": [
+          "#210000",
+          "#4b0500",
+          "#7a1700",
+          "#a4371f",
+          "#c66049",
+          "#dc8e7b",
+          "#f1baad",
+          "#ffe8e1"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Capim Dourado Gold",
+        "canonical": "oklch(77.5% 0.150 79.4)",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#593b00",
+          "#825800",
+          "#ad7700",
+          "#d69800",
+          "#fdbd45",
+          "#ffe695"
+        ]
+      },
+      "gold-soft": {
+        "role": "secondary",
+        "displayName": "Gold Soft",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#593b00",
+          "#825800",
+          "#ad7700",
+          "#d69800",
+          "#fdbd45",
+          "#ffe695"
+        ]
+      },
+      "buriti": {
+        "role": "tertiary",
+        "displayName": "Buriti Green",
+        "canonical": "oklch(47.6% 0.089 153.9)",
+        "tonalRamp": [
+          "#001004",
+          "#022e16",
+          "#124f2c",
+          "#337049",
+          "#5b906d",
+          "#89b094",
+          "#b7d1be",
+          "#e5f2e9"
+        ]
+      },
+      "buriti-soft": {
+        "role": "tertiary",
+        "displayName": "Buriti Soft",
+        "tonalRamp": [
+          "#001004",
+          "#022e16",
+          "#124f2c",
+          "#337049",
+          "#5b906d",
+          "#89b094",
+          "#b7d1be",
+          "#e5f2e9"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Pedra Stone",
+        "canonical": "oklch(62.0% 0.010 67.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272523",
+          "#44413e",
+          "#65605c",
+          "#86817c",
+          "#a9a49f",
+          "#ccc8c4",
+          "#f1eeeb"
+        ]
+      },
+      "stone-soft": {
+        "role": "neutral",
+        "displayName": "Stone Soft",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272523",
+          "#44413e",
+          "#65605c",
+          "#86817c",
+          "#a9a49f",
+          "#ccc8c4",
+          "#f1eeeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Burnt Ink",
+        "canonical": "oklch(22.4% 0.007 67.4)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282421",
+          "#45413e",
+          "#63615e",
+          "#84827f",
+          "#a7a5a3",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282421",
+          "#45413e",
+          "#63615e",
+          "#84827f",
+          "#a7a5a3",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Noon-Sky Ground",
+        "canonical": "oklch(95.8% 0.007 233.6)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#404243",
+          "#5f6263",
+          "#7f8385",
+          "#a2a6a8",
+          "#c5cacd",
+          "#eaeff2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface White"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#404243",
+          "#5f6263",
+          "#7f8385",
+          "#a2a6a8",
+          "#c5cacd",
+          "#eaeff2"
+        ]
+      },
+      "danger": {
+        "role": "functional",
+        "displayName": "Danger",
+        "canonical": "oklch(46.1% 0.164 14.8)",
+        "tonalRamp": [
+          "#210003",
+          "#4f0012",
+          "#820025",
+          "#aa2942",
+          "#c95967",
+          "#df8990",
+          "#f3b7bb",
+          "#ffe6e7"
+        ]
+      },
+      "you-blue": {
+        "role": "functional",
+        "displayName": "You-Are-Here Blue",
+        "canonical": "oklch(50.2% 0.164 259.0)",
+        "tonalRamp": [
+          "#000827",
+          "#002158",
+          "#003c8e",
+          "#1c5cbc",
+          "#4681dc",
+          "#79a6ec",
+          "#accbfa",
+          "#e1f0ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles of Ranking, Favoritos and Painel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Station sheet title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and section titles, station names."
+      },
+      "figure-lg": {
+        "displayName": "Figure Large",
+        "purpose": "Current price on a favorite; tabular."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Real cost in a ranking row and the price input; tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory copy and methodology."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Proof lines (source and age), metadata. Most used size."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and tab text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, form labels, banners, compact buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Bottom navigation labels."
+      },
+      "marker": {
+        "displayName": "Marker",
+        "purpose": "Prices inside map pills and clusters; tabular."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Ring km labels and cluster count badges; tabular."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Abastece Certo beside the symbol; only negative tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "marker-lift",
+        "value": "0 2px 4px rgb(30 27 24 / 0.25)",
+        "purpose": "Price pills and cluster pills on the grey map. Not on the no-price dot."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 4px 12px rgb(30 27 24 / 0.2)",
+        "purpose": "Round locate button over the map."
+      },
+      {
+        "name": "chart-tooltip",
+        "value": "0 4px 12px rgb(30 27 24 / 0.12)",
+        "purpose": "Price-history readout."
+      },
+      {
+        "name": "floating-card",
+        "value": "0 6px 18px rgb(30 27 24 / 0.16)",
+        "purpose": "Best-value card pinned over the map."
+      },
+      {
+        "name": "popover",
+        "value": "0 8px 24px rgb(30 27 24 / 0.16)",
+        "purpose": "Search results and station filter dropdown."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -8px 24px rgb(30 27 24 / 0.18)",
+        "purpose": "Station bottom sheet, cast upward."
+      },
+      {
+        "name": "location-dot",
+        "value": "0 1px 4px rgb(0 0 0 / 0.4)",
+        "purpose": "You-are-here dot only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #a3361e; outline-offset: 2px; border-radius: 6px",
+        "purpose": "Global :focus-visible treatment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for movement (--ease-out)."
+      },
+      {
+        "name": "control-color",
+        "value": "150ms",
+        "purpose": "Color and border changes on buttons, chips and tabs."
+      },
+      {
+        "name": "marker-hover",
+        "value": "transform scale(1.08) 160ms ease-out",
+        "purpose": "Map pill hover."
+      },
+      {
+        "name": "rerank-move",
+        "value": "transform 220ms ease-out",
+        "purpose": "Ranking rows slide to their new position."
+      },
+      {
+        "name": "ring-in",
+        "value": "opacity 0.15 to 1, 420ms ease-out",
+        "purpose": "Contour rings settle; the only ambient map motion."
+      },
+      {
+        "name": "map-fly",
+        "value": "0.6s",
+        "purpose": "Leaflet flyTo for search and selection."
+      },
+      {
+        "name": "loading-dim",
+        "value": "opacity 0.6",
+        "purpose": "Content dims while refetching instead of spinners."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion collapses all transitions and animations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Data tables switch from stacked rows to columns."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Bottom nav becomes top tabs; station sheet becomes a 400px side panel."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Painel goes two-column."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Rota)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Laterite action for the main act on a surface: Rota, Enviar preço, Ir para o mapa.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg> Rota</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--color-laterite, #a3361e); color: #fff; font-family: Barlow, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: var(--color-laterite-deep, #7e2614); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: .6; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "2px ink border, no fill: Waze, Informar preço, Mostrar todos.",
+      "html": "<button class=\"ds-btn-outline\">Informar preço</button>",
+      "css": ".ds-btn-outline { height: 48px; padding: 0 16px; border: 2px solid var(--color-ink, #1e1b18); border-radius: 10px; background: transparent; color: var(--color-ink, #1e1b18); font-family: Barlow, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; } .ds-btn-outline:hover { background: var(--color-stone-soft, #e1e6e9); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Report Price Button",
+      "kind": "button",
+      "refersTo": "button-report",
+      "description": "Gold call to action shown only when a station has no recent price.",
+      "html": "<button class=\"ds-btn-report\">Sabe o preço? Informe</button>",
+      "css": ".ds-btn-report { height: 48px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--color-gold, #e8a92a); color: var(--color-ink, #1e1b18); font-family: Barlow, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; } .ds-btn-report:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Fuel Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radiogroup of fuel chips; selected is ink fill with white text. Toggle chip on-state is laterite-soft with a check.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\" aria-label=\"Combustível\"><button class=\"ds-chip\" role=\"radio\" aria-checked=\"true\">Gasolina</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Etanol</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Diesel S10</button><button class=\"ds-chip ds-chip--toggle\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Só com preço</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border: 2px solid var(--color-line, #d3dbe0); border-radius: 10px; background: var(--color-surface, #ffffff); color: var(--color-ink, #1e1b18); font-family: Barlow, system-ui, sans-serif; font-weight: 700; font-size: .875rem; cursor: pointer; transition: border-color 150ms, background-color 150ms; } .ds-chip:hover { border-color: var(--color-ink, #1e1b18); } .ds-chip[aria-checked=true] { background: var(--color-ink, #1e1b18); border-color: var(--color-ink, #1e1b18); color: #fff; } .ds-chip--toggle[aria-pressed=true] { background: var(--color-laterite-soft, #f6e1d9); border-color: var(--color-laterite, #a3361e); color: var(--color-laterite-deep, #7e2614); } .ds-chip:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "48px search with leading muted icon; border turns laterite on focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Buscar posto ou endereço\" aria-label=\"Buscar posto ou endereço\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 2px solid var(--color-line, #d3dbe0); border-radius: 10px; background: var(--color-surface, #ffffff); color: var(--color-ink-muted, #5b554f); } .ds-search:focus-within { border-color: var(--color-laterite, #a3361e); } .ds-search input { flex: 1; height: 100%; border: 0; outline: 0; background: transparent; color: var(--color-ink, #1e1b18); caret-color: var(--color-laterite, #a3361e); font-family: Barlow, system-ui, sans-serif; font-size: 1rem; } .ds-search input::placeholder { color: var(--color-ink-muted, #5b554f); }"
+    },
+    {
+      "name": "Navigation (top bar and bottom bar)",
+      "kind": "nav",
+      "refersTo": "nav-top",
+      "description": "Laterite 56px top bar with gold-underlined active tab (desktop); white 64px bottom bar with laterite active item (mobile).",
+      "html": "<div class=\"ds-nav\"><header class=\"ds-nav-top\"><span class=\"ds-wordmark\">Abastece <span>Certo</span></span><nav><a class=\"is-active\" href=\"#\">Mapa</a><a href=\"#\">Ranking</a><a href=\"#\">Favoritos</a><a href=\"#\">Painel</a></nav></header><nav class=\"ds-nav-bottom\"><a class=\"is-active\" href=\"#\">Mapa</a><a href=\"#\">Ranking</a><a href=\"#\">Favoritos</a><a href=\"#\">Painel</a></nav></div>",
+      "css": ".ds-nav { font-family: Barlow, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; } .ds-nav-top { display: flex; align-items: center; height: 56px; padding: 0 16px; background: var(--color-laterite, #a3361e); color: #fff; } .ds-wordmark { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; } .ds-wordmark span { color: var(--color-gold, #e8a92a); } .ds-nav-top nav { margin-left: auto; display: flex; height: 100%; } .ds-nav-top a { display: flex; align-items: center; padding: 0 16px; border-bottom: 3px solid transparent; color: rgb(255 255 255 / .8); font-weight: 700; text-decoration: none; transition: color 150ms; } .ds-nav-top a:hover { color: #fff; } .ds-nav-top a.is-active { border-color: var(--color-gold, #e8a92a); color: #fff; } .ds-nav-bottom { display: grid; grid-template-columns: repeat(4, 1fr); height: 64px; border-top: 1px solid var(--color-line, #d3dbe0); background: var(--color-surface, #ffffff); } .ds-nav-bottom a { display: grid; place-items: center; color: var(--color-ink-muted, #5b554f); font-size: .75rem; font-weight: 700; text-decoration: none; } .ds-nav-bottom a.is-active { color: var(--color-laterite, #a3361e); } .ds-nav a:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Map Markers",
+      "kind": "custom",
+      "refersTo": "pin-price",
+      "description": "Gold price pill, buriti best pill, stone no-price dot, selected outline, and the cluster pill with laterite count badge.",
+      "html": "<div class=\"ds-map\"><span class=\"ds-pin\">6,29</span><span class=\"ds-pin ds-pin--best\">6,09</span><span class=\"ds-pin ds-pin--none\" aria-label=\"sem preço\"></span><span class=\"ds-pin ds-pin--selected\">6,35</span><span class=\"ds-cluster\"><b>12</b>6,19</span><span class=\"ds-cluster ds-cluster--none\"><b>4</b></span></div>",
+      "css": ".ds-map { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 20px; background: var(--color-stone-soft, #e1e6e9); border-radius: 10px; } .ds-pin { display: inline-flex; align-items: center; padding: 3px 7px; border: 2px solid var(--color-ink, #1e1b18); border-radius: 999px; background: var(--color-gold, #e8a92a); color: var(--color-ink, #1e1b18); font-family: Barlow, system-ui, sans-serif; font: 700 13px/1 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 2px 4px rgb(30 27 24 / .25); transition: transform 160ms cubic-bezier(.16,1,.3,1); } .ds-pin:hover { transform: scale(1.08); } .ds-pin--best { background: var(--color-buriti, #2e6b45); color: #fff; } .ds-pin--none { width: 14px; height: 14px; padding: 0; background: var(--color-stone-soft, #e1e6e9); border-color: var(--color-stone, #8a8580); box-shadow: none; } .ds-pin--selected { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; } .ds-cluster { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 2px; border: 2px solid var(--color-ink, #1e1b18); border-radius: 999px; background: var(--color-gold, #e8a92a); color: var(--color-ink, #1e1b18); font: 700 13px/1 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 2px 4px rgb(30 27 24 / .25); } .ds-cluster b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--color-laterite, #a3361e); color: #fff; font-size: 11px; } .ds-cluster--none { padding: 2px; background: var(--color-stone-soft, #e1e6e9); border-color: var(--color-stone, #8a8580); } .ds-cluster--none b { background: var(--color-stone, #8a8580); }"
+    },
+    {
+      "name": "Contour Rings",
+      "kind": "custom",
+      "refersTo": "ring-label",
+      "description": "1/2/5 km laterite distance rings: solid at 80% when the driver is located, dotted (1 6) at 55% from the map center; km labels as laterite pills.",
+      "html": "<div class=\"ds-rings\"><svg viewBox=\"0 0 240 120\" width=\"240\" height=\"120\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#a3361e\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"60\" cy=\"60\" r=\"18\" opacity=\".8\"/><circle cx=\"60\" cy=\"60\" r=\"34\" opacity=\".8\"/><circle cx=\"60\" cy=\"60\" r=\"54\" opacity=\".8\"/><circle cx=\"180\" cy=\"60\" r=\"18\" opacity=\".55\" stroke-dasharray=\"1 6\"/><circle cx=\"180\" cy=\"60\" r=\"34\" opacity=\".55\" stroke-dasharray=\"1 6\"/><circle cx=\"180\" cy=\"60\" r=\"54\" opacity=\".55\" stroke-dasharray=\"1 6\"/></g><circle cx=\"60\" cy=\"60\" r=\"8\" fill=\"#1f5fbf\" stroke=\"#fff\" stroke-width=\"3\"/></svg><span class=\"ds-ring-label\">1 km</span><span class=\"ds-ring-label\">2 km</span><span class=\"ds-ring-label\">5 km</span></div>",
+      "css": ".ds-rings { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px; background: var(--color-stone-soft, #e1e6e9); border-radius: 10px; } .ds-ring-label { padding: 1px 6px; border-radius: 999px; background: var(--color-laterite, #a3361e); color: #fff; font: 700 11px/1.4 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Best-Value Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Floating card pinned over the map: station, tabular proof line, savings, Rota.",
+      "html": "<section class=\"ds-best\"><div class=\"ds-best__text\"><h2>Posto Exemplo</h2><p class=\"ds-num\"><strong>R$ 6,09</strong> · <b class=\"ds-best__tag\">melhor custo</b> · 1,4 km de você</p><p>economiza R$ 4,20 em relação ao mais próximo</p></div><a class=\"ds-best__go\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg> Rota</a></section>",
+      "css": ".ds-best { display: flex; align-items: flex-start; gap: 12px; max-width: 420px; padding: 12px; border: 1px solid var(--color-line, #d3dbe0); border-radius: 10px; background: var(--color-surface, #ffffff); box-shadow: 0 6px 18px rgb(30 27 24 / .16); font-family: Barlow, system-ui, sans-serif; color: var(--color-ink, #1e1b18); } .ds-best__text { flex: 1; min-width: 0; } .ds-best h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; font-weight: 700; } .ds-best p { margin: 0; font-size: .875rem; color: var(--color-ink-muted, #5b554f); } .ds-best strong { font-size: 1rem; color: var(--color-ink, #1e1b18); } .ds-num { font-variant-numeric: tabular-nums; } .ds-best__tag { color: var(--color-buriti, #2e6b45); } .ds-best__go { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 16px; border-radius: 10px; background: var(--color-laterite, #a3361e); color: #fff; font-weight: 700; text-decoration: none; transition: background-color 150ms; } .ds-best__go:hover { background: var(--color-laterite-deep, #7e2614); } .ds-best__go:focus-visible { outline: 3px solid var(--color-laterite, #a3361e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ranking Row",
+      "kind": "card",
+      "refersTo": "rank-badge",
+      "description": "Bordered row with round rank badge (buriti for first), real cost as the figure, savings line and tabular proof lines.",
+      "html": "<ol class=\"ds-rank\"><li class=\"is-first\"><span class=\"ds-rank__badge\">1</span><div><div class=\"ds-rank__head\"><h3>Posto Exemplo</h3><p><span class=\"ds-rank__cost\">R$ 248,60</span><strong class=\"ds-rank__save\">economiza R$ 4,20</strong></p></div><p class=\"ds-rank__proof\"><b>R$ 6,09</b> na bomba · 1,4 km · Cuiabá</p><p class=\"ds-rank__proof\">ANP, coleta de 25/11</p></div></li><li><span class=\"ds-rank__badge\">2</span><div><div class=\"ds-rank__head\"><h3>Outro Posto</h3><p><span class=\"ds-rank__cost\">R$ 252,80</span><strong class=\"ds-rank__save ds-rank__save--neutral\">mesmo custo</strong></p></div><p class=\"ds-rank__proof\"><b>R$ 6,19</b> na bomba · 0,8 km · Cuiabá</p><p class=\"ds-rank__proof\">motorista, há 2 h</p></div></li></ol>",
+      "css": ".ds-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-family: Barlow, system-ui, sans-serif; color: var(--color-ink, #1e1b18); } .ds-rank li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0 12px; padding: 12px; border: 1px solid var(--color-line, #d3dbe0); border-radius: 10px; background: var(--color-surface, #ffffff); } .ds-rank li.is-first { border-color: var(--color-buriti, #2e6b45); } .ds-rank__badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--color-stone-soft, #e1e6e9); font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; } .is-first .ds-rank__badge { background: var(--color-buriti, #2e6b45); color: #fff; } .ds-rank__head { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; } .ds-rank h3 { margin: 0; font-size: 1.125rem; line-height: 1.25; } .ds-rank__head p { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .ds-rank__cost { display: block; font-size: 1.25rem; line-height: 1.25; font-weight: 700; } .ds-rank__save { display: block; font-size: .875rem; color: var(--color-buriti, #2e6b45); } .ds-rank__save--neutral { color: var(--color-ink-muted, #5b554f); } .ds-rank__proof { margin: 4px 0 0; font-size: .875rem; color: var(--color-ink-muted, #5b554f); font-variant-numeric: tabular-nums; } .ds-rank__proof b { color: var(--color-ink, #1e1b18); }"
+    },
+    {
+      "name": "Price Drop Badge and Meter",
+      "kind": "custom",
+      "refersTo": "drop-badge",
+      "description": "Buriti-soft drop badge on favorites, and the stone-soft/buriti coverage meter of Painel.",
+      "html": "<div class=\"ds-dv\"><p class=\"ds-drop\">Baixou R$ 0,12 desde 18/11</p><div class=\"ds-meter-row\"><span><b>Cuiabá</b></span><span class=\"ds-num\">36 de 180 (20%)</span></div><div class=\"ds-meter\" role=\"meter\" aria-valuenow=\"36\" aria-valuemin=\"0\" aria-valuemax=\"180\"><div style=\"width:20%\"></div></div></div>",
+      "css": ".ds-dv { font-family: Barlow, system-ui, sans-serif; color: var(--color-ink, #1e1b18); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-drop { display: inline-flex; align-self: flex-start; margin: 0 0 8px; padding: 4px 12px; border-radius: 10px; background: var(--color-buriti-soft, #dfece2); color: var(--color-buriti, #2e6b45); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-meter-row { display: flex; justify-content: space-between; font-size: .875rem; color: var(--color-ink-muted, #5b554f); } .ds-meter-row b { color: var(--color-ink, #1e1b18); font-size: 1rem; } .ds-num { font-variant-numeric: tabular-nums; } .ds-meter { height: 10px; border-radius: 999px; background: var(--color-stone-soft, #e1e6e9); overflow: hidden; } .ds-meter div { height: 100%; border-radius: 999px; background: var(--color-buriti, #2e6b45); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Red-Earth Contour Map",
+    "overview": "Abastece Certo is a price map that reads like cerrado terrain. The shell is laterite, the red earth of Mato Grosso; prices sit on it as golden-grass pills; the single best value turns buriti green; anything without a fresh price drops to stone. Distance is drawn as contour lines (1, 2 and 5 km rings) around the driver, so whether a detour pays off is visible before a single number is read. Everything is set in Barlow, a face with road-sign lineage, and every figure is tabular so prices and distances stack in true columns.\n\nThe system is built for a courier reading a phone in Cuiabá noon sun, one-handed, between deliveries. That sets its density: big solid targets, full borders instead of hairline separation, high-contrast ink on a pale noon-sky ground, no translucency that the sun would wash out. The map is ground, not subject: its tiles are desaturated so the only saturated things on screen are the shell, the prices and the driver's rings. It refuses the grey fintech dashboard with one green accent and the dark neon gamer map.\n\nProof travels with every number. A price never appears without its source and age, stale data is visibly stone, and the analytics area shows sample size honestly (dashed lines for thin weeks) rather than smoothing it away.",
+    "keyCharacteristics": [
+      "Laterite shell and actions, gold prices, one buriti best value, stone for missing or stale.",
+      "Barlow 400/700 only; tabular figures on every price, distance, date and count.",
+      "Square-ish 10px corners on every rectangle; fully round only for markers, badges and icon buttons.",
+      "Full 1-2px borders, flat in-flow surfaces; shadows only on things floating over the map.",
+      "Desaturated map tiles; distance as laterite contour rings, solid when the driver is located, dotted when not.",
+      "No glass, no glow, no gradients."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Means Price Rule",
+        "body": "Gold on the map means a price that exists and is fresh (15 days or less). A station with no fresh price is a 14px stone dot, never a gold pill with a dash or a placeholder.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Green Rule",
+        "body": "Buriti marks the best value: one pin on the map, the first row of the ranking, and savings figures. It is never decoration or a generic \"success\" accent for chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Laterite Shell Rule",
+        "body": "Laterite is the shell and the action (header, primary buttons, focus, the driver's contour rings, chart lines). It is never used to fill a price.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Every price, distance, date, count and rank is set with `font-variant-numeric: tabular-nums` (the `num` utility). Numbers line up in columns and do not jitter when they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Barlow 400 and 700 are the only weights shipped. Emphasis inside a proof line is 700 in ink against 400 in ink-muted, not a size jump.",
+        "section": "typography"
+      },
+      {
+        "name": "The Map Is Ground Rule",
+        "body": "Map tiles render through `grayscale(1) contrast(0.92) brightness(1.04)` on a stone-soft container. The map never competes with the prices on it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "If it scrolls with the page, it has a border and no shadow. If it floats over the map or another surface, it takes the matching shadow above.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 10px Rule",
+        "body": "A container is 10px. A marker, badge or icon button is a full circle or pill. Nothing in between.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do fill every map price with gold (#e8a92a) and ink text inside a 2px ink border, and show stations without a fresh price as the 14px stone dot.",
+      "Do give exactly one station the buriti best pill: the top of the real-cost ranking.",
+      "Do set every price, distance, date and count with tabular figures.",
+      "Do pair every price with its source and age (\"ANP, coleta de 25/11\", \"motorista, há 2 h\").",
+      "Do use the 10px radius for every container and full rounding only for markers, badges and icon buttons.",
+      "Do separate in-flow surfaces with full 1px line borders and keep shadows for elements floating over the map.",
+      "Do draw distance as laterite contour rings at 1, 2 and 5 km, solid when the driver is located and dotted when measuring from the map center.",
+      "Do keep primary actions at 48px and every other tap target at 44px or more.",
+      "Do keep the OpenStreetMap and ANP credits visible on the map and on data pages."
+    ],
+    "donts": [
+      "Don't use glass, backdrop blur, glows, neon or gradients; the world is solid earth under strong sun.",
+      "Don't build the grey fintech dashboard with one green accent, or a dark neon gamer map.",
+      "Don't use buriti for decoration or generic success chrome; it means savings and best value.",
+      "Don't fill prices with laterite, or use you-are-here blue for anything but the driver's position.",
+      "Don't add a second typeface, italics, uppercase tracking or weights other than 400 and 700.",
+      "Don't show a price without its source and date, or let stale data look fresh.",
+      "Don't tint the map tiles with color; they stay greyscale ground.",
+      "Don't convey low confidence by fading text below AA contrast; use stone, dashed strokes or an explicit word (\"antigo\")."
+    ]
+  }
+}

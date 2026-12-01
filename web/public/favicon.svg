@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Abastece Certo">
+  <title>Abastece Certo</title>
+  <!-- Gota em terra vermelha com curvas de nível (relevo) e o ponto dourado do melhor preço:
+       a mesma linguagem dos anéis de distância do mapa. -->
+  <path d="M32.00 3.49C32.00 3.49 11.00 16.30 11.00 41.50a21 21 0 0 0 42 0C53.00 16.30 32.00 3.49 32.00 3.49Z" fill="#A3361E"/>
+  <g fill="none" stroke="#F3F4F1" stroke-width="2.4" opacity=".92">
+    <ellipse cx="30.5" cy="44" rx="14" ry="10"/>
+    <ellipse cx="31" cy="45" rx="8.5" ry="6"/>
+  </g>
+  <circle cx="31.5" cy="45.6" r="3.4" fill="#E8A92A"/>
+</svg>

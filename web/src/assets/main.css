@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+/* Barlow: linhagem de placa de estrada, números tabulares para preço e distância. */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/barlow-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/barlow-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/barlow-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/barlow-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
+ * Terra vermelha: casca em laterita, preço em capim dourado, economia em buriti,
+ * dado ausente ou velho em pedra, texto em tinta queimada sobre céu de meio-dia.
+ */
+@theme {
+  --color-laterite: #a3361e;
+  --color-laterite-deep: #7e2614;
+  --color-laterite-soft: #f6e1d9;
+  --color-gold: #e8a92a;
+  --color-gold-soft: #fbedc9;
+  --color-buriti: #2e6b45;
+  --color-buriti-soft: #dfece2;
+  --color-stone: #8a8580;
+  --color-stone-soft: #e1e6e9;
+  --color-ink: #1e1b18;
+  --color-ink-muted: #5b554f;
+  --color-ground: #edf2f5;
+  --color-surface: #ffffff;
+  --color-line: #d3dbe0;
+  --color-danger: #9f1d3a;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --radius-card: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Preços, distâncias e datas: dígitos de largura fixa, alinham em colunas. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+input,
+textarea {
+  caret-color: var(--color-laterite);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-laterite);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone) transparent;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Mapa (Leaflet) ---------- */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-stone-soft);
+}
+
+/* O mapa é o chão, não o assunto: cinza claro, para o preço ser o que se vê primeiro. */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.92) brightness(1.04);
+}
+
+.leaflet-control-attribution {
+  font-size: 11px;
+  background: rgb(255 255 255 / 0.85) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: var(--color-ink) !important;
+}
+
+/* Preço no marcador: pílula de capim dourado; a mais barata da tela em buriti. */
+.pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 7px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font: 700 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgb(30 27 24 / 0.25);
+  transform: translate(-50%, -50%);
+  transition: transform 160ms var(--ease-out);
+}
+.pin--best {
+  background: var(--color-buriti);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+.pin--none {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: var(--color-stone-soft);
+  border-color: var(--color-stone);
+  box-shadow: none;
+}
+.pin--selected {
+  outline: 3px solid var(--color-laterite);
+  outline-offset: 2px;
+}
+.leaflet-marker-icon:hover .pin {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Agrupamento: o menor preço do grupo e, num selo, quantos postos tem. */
+.cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 2px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font: 700 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 4px rgb(30 27 24 / 0.25);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.cluster b {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-laterite);
+  color: #fff;
+  font-size: 11px;
+}
+.cluster--none {
+  padding: 2px;
+  background: var(--color-stone-soft);
+  border-color: var(--color-stone);
+}
+.cluster--none b {
+  background: var(--color-stone);
+}
+
+/* Curvas de nível: anéis de distância em volta do motorista. */
+.ring-label {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-laterite);
+  color: #fff;
+  font: 700 11px/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.user-dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1f5fbf;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+}
+
+/* Os anéis chegam quando a referência assenta: um único momento de movimento no mapa. */
+.contour-ring {
+  animation: ring-in 420ms var(--ease-out);
+}
+@keyframes ring-in {
+  from {
+    opacity: 0.15;
+  }
+}

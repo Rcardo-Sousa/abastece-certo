@@ -1,0 +1,14 @@
+<section id="arquitetura" class="dark">
+<p class="eyebrow">Arquitetura</p>
+<h2>Como as peças se conectam</h2>
+<div class="flow" style="margin-top:40px">
+<div class="box"><h3>Fontes</h3><p>CSV da ANP, postos do OpenStreetMap e preços enviados pelos motoristas.</p></div>
+<div class="arrow"><x-shape kind="arrow-right" style="background:#F2A33A; width:44px; height:36px"></x-shape></div>
+<div class="box hl"><h3>API NestJS</h3><p>Importa, valida e calcula se o desvio compensa.</p></div>
+<div class="arrow"><x-shape kind="arrow-right" style="background:#F2A33A; width:44px; height:36px"></x-shape></div>
+<div class="box"><h3>PostgreSQL + Redis</h3><p>PostGIS busca postos no raio; Redis guarda buscas frequentes.</p></div>
+<div class="arrow"><x-shape kind="arrow-right" style="background:#F2A33A; width:44px; height:36px"></x-shape></div>
+<div class="box"><h3>App Vue (PWA)</h3><p>Mapa, lista por preço e botão para informar o preço.</p></div>
+</div>
+<aside>Fluxo: os dados entram pela API, ficam no PostgreSQL com PostGIS, e o app no celular consulta os postos mais baratos num raio a partir da localização do motorista.</aside>
+</section>
