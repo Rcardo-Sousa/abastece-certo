@@ -9,6 +9,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { InsightsModule } from './insights/insights.module.js';
 import { StationsModule } from './stations/stations.module.js';
+import { WebStaticModule } from './web-static.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,8 @@ import { StationsModule } from './stations/stations.module.js';
     StationsModule,
     InsightsModule,
     AnpModule,
+    // Por último: em produção serve o Vue; localmente a pasta dist não existe.
+    WebStaticModule.register(),
   ],
 })
 export class AppModule {}

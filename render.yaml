@@ -1,0 +1,29 @@
+# Deploy 100% gratuito no Render: um único serviço (site Vue + API Nest) +
+# Postgres no Neon (PostGIS) e Redis no Upstash (configurados no painel).
+# Docs: https://render.com/docs/free
+services:
+  - type: web
+    name: abastece-certo
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: |
+      set -e
+      cd api && npm ci && npm run build
+      cd ../web && npm ci && VITE_API_URL=/api npm run build
+    startCommand: cd api && npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '22.18.0'
+      - key: NODE_ENV
+        value: production
+      - key: ANP_IMPORT_ENABLED
+        value: 'true'
+      # Em produção o site e a API estão no mesmo host (VITE_API_URL=/api).
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false

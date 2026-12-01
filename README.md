@@ -51,6 +51,7 @@ abastece-certo/
 │                        (cada uma com models, services, repositories, viewmodels, views)
 ├── brand/               símbolo (SVG) e ícones gerados
 ├── dist/                APK pronto (abastece-certo.apk)
+├── render.yaml          deploy HTTPS grátis no Render (site + API)
 ├── DESIGN.md            identidade visual e componentes
 └── docker-compose.yml   PostgreSQL 16 + PostGIS 3.4 e Redis 7
 ```
@@ -213,6 +214,63 @@ cd web && npm run dev             # terminal 3
 - Banco: `docker compose down` na raiz. **Os dados continuam salvos.**
 - Para apagar tudo e começar do zero: `docker compose down -v`. Depois, refaça os passos 2 a 4.
 
+## Publicar na internet (HTTPS, 100% grátis)
+
+O site e a API sobem juntos no **Render** (plano Free, HTTPS incluso). O banco fica no
+**Neon** (Postgres + PostGIS) e o cache no **Upstash** (Redis). Nenhum pede cartão no plano free.
+
+> Limite do Render Free: depois de **15 min sem acesso**, o serviço “dorme” e a próxima
+> abertura demora cerca de **1 minuto**. Bom para o projeto da disciplina; não é produção
+> 24h.
+
+### A. Contas e URLs (uma vez)
+
+1. **Neon** — [console.neon.tech](https://console.neon.tech)  
+   Crie um projeto → copie a connection string (`postgresql://...?...sslmode=require`).  
+   No SQL Editor do Neon, rode: `CREATE EXTENSION IF NOT EXISTS postgis;`
+2. **Upstash** — [console.upstash.com](https://console.upstash.com)  
+   Crie um Redis → em Connect, aba **TCP**, copie a URL `rediss://...` (com dois `s`).
+3. **Render** — [dashboard.render.com](https://dashboard.render.com)  
+   Entre com o GitHub e autorize o repositório `abastece-certo`.
+
+### B. Deploy no Render
+
+1. No Render: **New → Blueprint** → escolha `Rcardo-Sousa/abastece-certo`.  
+   O arquivo [`render.yaml`](render.yaml) cria o serviço `abastece-certo`.
+2. Preencha as variáveis pedidas (`sync: false`):
+
+| Variável | Valor |
+| --- | --- |
+| `DATABASE_URL` | string do Neon (com `sslmode=require`) |
+| `REDIS_URL` | string do Upstash (`rediss://...`) |
+| `CORS_ORIGIN` | `https://abastece-certo.onrender.com` (ajuste se o nome do serviço for outro) |
+
+3. Espere o build terminar. A URL fica `https://SEU-SERVICO.onrender.com` (cadeado HTTPS).
+4. Confira: `https://SEU-SERVICO.onrender.com/api/health` deve responder `{"status":"ok",...}`.
+
+### C. Popular os postos e preços (uma vez)
+
+O banco na nuvem começa vazio. Na sua máquina, na pasta `api/`, use as URLs de produção:
+
+```bash
+cd api
+DATABASE_URL='postgresql://...neon.tech/...?sslmode=require' \
+REDIS_URL='rediss://...' \
+CORS_ORIGIN='https://SEU-SERVICO.onrender.com' \
+ANP_IMPORT_ENABLED=false \
+  npm run stations:import
+
+DATABASE_URL='...' REDIS_URL='...' CORS_ORIGIN='...' ANP_IMPORT_ENABLED=false \
+  npm run anp:import
+
+# opcional, para os gráficos do painel:
+DATABASE_URL='...' REDIS_URL='...' CORS_ORIGIN='...' ANP_IMPORT_ENABLED=false \
+  npm run anp:history
+```
+
+Com `ANP_IMPORT_ENABLED=true` no Render, a API atualiza os preços da ANP sozinha todo dia
+às 06:00 (horário de Cuiabá), quando o serviço estiver acordado.
+
 ### Problemas comuns
 
 | Sintoma | Causa e solução |
@@ -224,6 +282,8 @@ cd web && npm run dev             # terminal 3
 | O mapa abre, mas sem nenhum posto | O banco está vazio. Faça o passo 4 |
 | `Port 5173 is in use` ou `EADDRINUSE :3000` | O site ou a API já está rodando em outro terminal. Use aquele, ou feche com `Ctrl+C` e rode de novo |
 | O site carrega, mas a localização sai errada | No computador, sem GPS, o navegador estima a posição pelo Wi-Fi ou pelo IP. Arraste o ponto azul até onde você está |
+| No Render, `/api/health` falha ou o site fica em branco | Confira `DATABASE_URL` (Neon + `sslmode=require`), `REDIS_URL` (`rediss://`) e se o PostGIS foi criado no Neon. Olhe os logs do serviço no painel do Render |
+| Primeira abertura no Render demora ~1 min | Normal no plano Free: o serviço dorme após 15 min parado e precisa acordar |
 
 ### Testes
 

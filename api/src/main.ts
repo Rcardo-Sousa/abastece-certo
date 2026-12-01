@@ -11,6 +11,7 @@ async function bootstrap() {
   app.enableCors({ origin: config.get('CORS_ORIGIN', { infer: true }) });
   app.enableShutdownHooks();
 
-  await app.listen(config.get('PORT', { infer: true }));
+  // 0.0.0.0: o Render só enxerga a porta se escutar em todas as interfaces.
+  await app.listen(config.get('PORT', { infer: true }), '0.0.0.0');
 }
 await bootstrap();
