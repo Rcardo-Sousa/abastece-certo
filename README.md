@@ -77,7 +77,7 @@ O projeto tem três partes, e cada uma roda num terminal:
 ### 1. Baixe o projeto
 
 ```bash
-git clone <url-do-repositorio> abastece-certo
+git clone https://github.com/Rcardo-Sousa/abastece-certo.git
 cd abastece-certo
 ```
 
