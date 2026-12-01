@@ -9,8 +9,8 @@ services:
     region: oregon
     buildCommand: |
       set -e
-      cd api && npm ci && npm run build
-      cd ../web && npm ci && VITE_API_URL=/api npm run build
+      cd api && npm ci --include=dev && npm run build
+      cd ../web && npm ci --include=dev && VITE_API_URL=/api npm run build
     startCommand: cd api && npm run start:prod
     healthCheckPath: /api/health
     envVars:
