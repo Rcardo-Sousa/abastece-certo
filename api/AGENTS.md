@@ -27,7 +27,21 @@ A route handler can return a web `Response`, a `ReadableStream` or an async gene
 
 Nest's packages are ESM only, and this project is ESM too: relative imports end in `.js`, `__dirname` doesn't exist (use `import.meta.dirname`), and tests run on Vitest, so mocks are `vi.fn()`, not `jest.fn()`.
 
-In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by default), `src/app.module.ts` is the root module that imports the others, and `AppController` and `AppService` are samples. Unit tests sit beside the code as `*.spec.ts` and the e2e test is in `test/`; Vitest runs them (`npm test`, `npm run test:e2e`).
+## This project (Abastece Certo)
 
-When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
+The layout follows the `condominium-service` pattern; `README.md` explains it in Portuguese. In short:
 
+- `apps/<module>/src/<module>-<action>/`: one folder per HTTP action with exactly five files (`.controller.ts`, `.dto.ts`, `.service.ts`, `.module.ts` and the response class `<module>-<action>.ts`). `apps/server/src/main.ts` boots the app and `abastece-certo.module.ts` is the root module. Jobs live in `apps/job/src/`, the test-data sandbox in `apps/sandbox/src/` (never registered in production).
+- `domain/<name>/`: rules shared by more than one action or job (`<name>-domain.service.ts`, `-domain.module.ts`, `<name>.domain.ts` for types).
+- `libs/model/`: entities, repositories, enums, constants and migrations. `libs/gateways/`: ANP and Overpass clients. `libs/shared/`: config, cache, error filter, translation, validation decorators. `libs/config/`: what `main.ts` applies. `libs/@base/`: `BaseService`, `BasePagination`, shared DTOs. `libs/utils/`: one small function per file.
+- Imports use the Node subpath aliases `#apps/...`, `#domain/...`, `#lib/...` (see `package.json` `imports`), always ending in `.js`.
+- Tests: `test/unit/` (`npm test`), `test/system-test/` against the running local API (`npm run test:st`), `test/integration/` against the local database (`npm run test:it`). System and integration tests refuse non-local targets. `api/.env` may point at production: never run tests, migrations or writes with it; override `DATABASE_URL`/`REDIS_URL` with the local Docker ones.
+
+## Rules (always)
+
+1. **Do not change public URLs or response fields.** The website (`web/app/services`) and the Android app (`app/lib`) consume them.
+2. **New or changed action = the five-file folder + a system test.** Follow `.claude/skills/abastece-api-action` and `.claude/skills/abastece-st-tests`. Controllers only extract and call `service.execute`; no business rule there.
+3. **Responses go through one `plainToInstance(Class, data, { excludeExtraneousValues: true })`.** Field renames, nested objects and number/date formatting live as `@Expose` + `@Transform` on the response class, not in a `.map()` before it.
+4. **Rule errors use `BaseService`** (`this.notFoundThrow('CODE')`) with the Portuguese message in `i18n/pt-BR/default.json`. Validation messages are Portuguese too (the website shows them).
+5. **Schema changes only through entities + `npm run migration:create`** against the local database (`.claude/skills/abastece-migrations`). Never hand-write DDL or use `synchronize`.
+6. **Clean code:** intention-revealing names, small functions with private helpers named after the business rule, guard clauses, comments only for the "why", and change only what the task needs.

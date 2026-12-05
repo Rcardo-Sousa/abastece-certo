@@ -1,0 +1,19 @@
+{
+    "VALIDATION_ERROR": "Verifique os dados enviados.",
+    "ThrottlerException: Too Many Requests": "Muitos envios seguidos. Tente de novo em alguns minutos.",
+    "StationHistoryService": {
+        "STATION_NOT_FOUND": "Posto não encontrado."
+    },
+    "StationCompareService": {
+        "PRICE_NOT_FOUND": "Sem preço recente deste combustível neste posto."
+    },
+    "StationPriceReportService": {
+        "STATION_NOT_FOUND": "Posto não encontrado."
+    },
+    "StationRateService": {
+        "STATION_NOT_FOUND": "Posto não encontrado."
+    },
+    "SandboxCleanTestContextService": {
+        "STATION_NOT_FOUND": "Posto de teste não encontrado."
+    }
+}

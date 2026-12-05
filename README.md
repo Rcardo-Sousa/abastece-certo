@@ -26,29 +26,29 @@ pelos motoristas. Identidade visual em [DESIGN.md](DESIGN.md); produto em [PRODU
 ```
 abastece-certo/
 ├── api/                 back-end: NestJS 12 + PostgreSQL/PostGIS + Redis
-│   ├── src/
-│   │   ├── anp/         cadastro e preços da ANP: importação e job diário
-│   │   ├── cache/       cache global no Redis
-│   │   ├── common/      download com novas tentativas (ANP, Overpass)
-│   │   ├── config/      validação das variáveis de ambiente
-│   │   ├── database/    conexão com o banco e migrations (SQL)
-│   │   ├── health/      GET /api/health (banco + Redis)
-│   │   ├── insights/    ranking (custo real), comparação, médias, histórico e painel
-│   │   ├── prices/      combustíveis e validação do preço informado
-│   │   └── stations/    postos: busca, favoritos, histórico, preço e nota; importação do OSM
-│   └── test/            testes e2e (contra o banco real)
-├── web/                 site: Vue 3 + TypeScript + Tailwind 4 + Leaflet
-│   └── src/
-│       ├── components/  mapa, painel do posto, gráficos, formulários, marca
-│       ├── composables/ localização, favoritos, veículo e combustível (salvos no aparelho)
-│       ├── services/    chamadas à API e formatação (preço, distância, idade do preço)
-│       └── views/       Mapa, Ranking, Favoritos, Painel
+│   │                    organização explicada em api/README.md
+│   ├── apps/            uma pasta por ação HTTP: controller, dto, service, module e resposta
+│   │                    (station, price, ranking, dashboard, healthcheck, job, sandbox)
+│   ├── domain/          regras compartilhadas: postos, preços, ranking (custo real), cache, ANP
+│   ├── libs/            model (entities, repositories, migrations), gateways (ANP, OSM),
+│   │                    shared (config, cache, erros), config, @base, utils
+│   └── test/            unit/, system-test/ (contra a API no ar), integration/ (banco local)
+├── web/                 site: Nuxt 4 (SPA) + TypeScript + Pinia + Tailwind 4 + Leaflet
+│   └── app/             organização explicada em web/README.md
+│       ├── pages/       uma pasta por tela: .vue + .store.ts + .route.ts + components/
+│       ├── routes/      todas as rotas, agrupadas por domínio
+│       ├── services/    um arquivo por endpoint da API (Payload/Response)
+│       ├── stores/      estado global (Pinia): preferências, favoritos, localização
+│       ├── components/  componentes globais <X...> (botão, card, modal, gráficos)
+│       ├── composables/ useShow, usePaginated, useForm, useParams
+│       └── utils/ enums/ constants/ types/ layouts/
 ├── app/                 app Android: Flutter (MVVM, Riverpod, GoRouter, Dio)
 │   └── lib/
 │       ├── core/        HTTP, erros, JSON seguro, formatação, localização, armazenamento
 │       ├── design_system/ cores, tema Material 3, marca e componentes
 │       └── features/    stations, ranking, favorites, dashboard, preferences
 │                        (cada uma com models, services, repositories, viewmodels, views)
+├── apresentacao/        slides da disciplina e como-funciona.md (guia para explicar o projeto em aula)
 ├── brand/               símbolo (SVG) e ícones gerados
 ├── dist/                APK pronto (abastece-certo.apk)
 ├── render.yaml          deploy HTTPS grátis no Render (site + API)
@@ -68,7 +68,7 @@ O projeto tem três partes, e cada uma roda num terminal:
 
 ### 0. Instale o que precisa (uma vez só)
 
-- **Node.js 22.18 ou mais novo** (ou 24.12+). Confira com `node -v`.
+- **Node.js 22.22.3 ou mais novo** (ou 24.15+; o Nuxt 4 pede isso). Confira com `node -v`.
 - **Docker** com **Docker Compose**. Confira com `docker compose version`.
 - **Git**, para baixar o projeto.
 
@@ -109,12 +109,15 @@ Num terminal, a partir da raiz do projeto:
 ```bash
 cd api
 cp .env.example .env      # no Windows (PowerShell): copy .env.example .env
-npm install
+npm ci                    # instala exatamente as versões do package-lock.json
 npm run start:dev
 ```
 
 Espere aparecer `Nest application successfully started`. Ao subir, a API cria as tabelas
 do banco sozinha (migrations). **Deixe esse terminal aberto.**
+
+> Use `npm ci`, não `npm install`: o `ci` instala exatamente o que está no
+> `package-lock.json`. Use `npm install <pacote>` só para adicionar uma biblioteca nova.
 
 Confira em outro terminal:
 
@@ -123,6 +126,12 @@ curl http://localhost:3000/api/health
 ```
 
 A resposta deve começar com `{"status":"ok"`. Também dá para abrir esse endereço no navegador.
+
+Todas as rotas, com os parâmetros e as respostas, estão na documentação interativa:
+**http://localhost:3000/api** (dá para testar cada rota por ali).
+
+> Como o código da API está organizado (uma pasta por rota, `domain/`, `libs/`) e como criar
+> uma rota nova: [api/README.md](api/README.md).
 
 ### 4. Importe os postos e os preços (só na primeira vez)
 
@@ -154,23 +163,29 @@ Num terminal novo, a partir da raiz do projeto:
 ```bash
 cd web
 cp .env.example .env      # no Windows (PowerShell): copy .env.example .env
-npm install
+npm ci
 npm run dev
 ```
 
-Espere aparecer `Local: http://localhost:5173/`. **Deixe esse terminal aberto.**
+Espere aparecer `Ready … → http://localhost:5173/`. **Deixe esse terminal aberto.**
+
+> **Só o site, sem rodar a API?** Em `web/.env`, troque para
+> `NUXT_PUBLIC_API_URL=/api` e `API_PROXY_TARGET=https://abastece-certo.onrender.com`: o
+> `npm run dev` repassa `/api` para a API do Render (dados reais). Envios de preço e avaliação
+> vão para o banco de produção.
+>
+> Como o código do site está organizado: [web/README.md](web/README.md).
 
 ### 6. Abra o app
 
 Acesse **http://localhost:5173** no navegador e confira:
 
-- no topo, o selo verde **API conectada**;
-- no mapa, bolinhas **âmbar** (postos com preço) e **cinza** (postos sem preço);
-- clicando num posto, ou na etiqueta com o nome, abrem os preços, a nota e os botões
-  **Informar preço** e **Avaliar**.
+- no mapa, preços em **dourado** (postos com preço) e bolinhas **cinza** (sem preço);
+  uma faixa vermelha no topo só aparece se a API estiver fora;
+- clicando num posto, o painel dele abre por cima do mapa e a URL vira `/posto/<id>`,
+  com os preços, a nota e os botões **Informar preço** e **Avaliar**.
 
-> Abra `http://localhost:5173/`, não `.../__devtools__/`. Esse segundo endereço é o painel
-> de depuração do Vue, não o app.
+> O Nuxt DevTools (botão flutuante no canto da tela) só aparece em desenvolvimento.
 
 ### 7. App Android (opcional)
 
@@ -276,11 +291,14 @@ Com `ANP_IMPORT_ENABLED=true` no Render, a API atualiza os preços da ANP sozinh
 | Sintoma | Causa e solução |
 | --- | --- |
 | A API falha com `password authentication failed for user "abastece"` ou o Docker diz `port is already allocated` na 5432 | Já existe um PostgreSQL na sua máquina usando a porta 5432. Escolha uma porta livre, por exemplo 5435: crie um arquivo `.env` na **raiz** do projeto com `DB_PORT=5435`; em `api/.env`, troque `localhost:5432` por `localhost:5435` no `DATABASE_URL`; rode `docker compose up -d` e reinicie a API. Para ver se uma porta está livre: `ss -ltn \| grep :5435` (sem resposta = livre) |
-| `npm install` falha com `Cannot read properties of null (reading 'edgesOut')` | Bug do npm 10. Use `npx npm@11 install` ou atualize o npm com `npm i -g npm@11` |
+| `npm ci` ou `npm install` falha com `Cannot read properties of null (reading 'edgesOut')` | Bug do npm 10. Use `npx npm@11 ci` ou atualize o npm com `npm i -g npm@11` |
 | Selo vermelho **API fora do ar** no site | A API não está rodando. Volte ao passo 3 e veja se o terminal dela mostra algum erro |
 | Selo amarelo **API com problema** | A API está no ar, mas o banco ou o Redis não. Rode `docker compose ps` e, se precisar, `docker compose up -d` |
 | O mapa abre, mas sem nenhum posto | O banco está vazio. Faça o passo 4 |
 | `Port 5173 is in use` ou `EADDRINUSE :3000` | O site ou a API já está rodando em outro terminal. Use aquele, ou feche com `Ctrl+C` e rode de novo |
+| A API não sobe: `does not provide an export named ...` (ex.: `keyvStorageCapability`) | O `node_modules` ficou diferente do `package-lock.json`. Na pasta `api/`, rode `npm ci` e suba de novo |
+| Aparecem arquivos `.js` dentro de `api/apps`, `api/domain` ou `api/libs` | Um `npm run start:dev` antigo (de antes de mudar a estrutura) ainda está aberto. Feche com `Ctrl+C`, apague os `.js` e rode de novo. O código compilado vai só para `api/dist` |
+| `http://localhost:3000` (sem `/api`) responde `Cannot GET /` | Normal no desenvolvimento: o site roda na 5173. A API só serve o site depois do `npm run build` do `web/` (é assim no Render). O `npm run dev` do site esvazia `web/dist`; rode o build de novo se for testar o site pela API |
 | O site carrega, mas a localização sai errada | No computador, sem GPS, o navegador estima a posição pelo Wi-Fi ou pelo IP. Arraste o ponto azul até onde você está |
 | No Render, `/api/health` falha ou o site fica em branco | Confira `DATABASE_URL` (Neon + `sslmode=require`), `REDIS_URL` (`rediss://`) e se o PostGIS foi criado no Neon. Olhe os logs do serviço no painel do Render |
 | Primeira abertura no Render demora ~1 min | Normal no plano Free: o serviço dorme após 15 min parado e precisa acordar |
@@ -289,7 +307,8 @@ Com `ANP_IMPORT_ENABLED=true` no Render, a API atualiza os preços da ANP sozinh
 
 ```bash
 cd api && npm test             # testes unitários da API
-cd api && npm run test:e2e     # testes contra o banco (o Docker precisa estar no ar)
+cd api && npm run test:st      # system tests: chamam a API no ar (banco local)
+cd api && npm run test:it      # integração: domínio contra o banco local (Docker no ar)
 cd web && npm run test:unit    # testes do site
 cd app && flutter test         # testes do app (formatação, JSON, ViewModels)
 cd app && flutter test integration_test -d <emulador>   # fluxo completo num emulador
@@ -299,28 +318,35 @@ cd app && flutter test integration_test -d <emulador>   # fluxo completo num emu
 
 | Onde | Comando | O que faz |
 | --- | --- | --- |
-| api | `npm run start:dev` | API com recarga automática |
+| api | `npm run start:dev` | API com recarga automática (documentação em http://localhost:3000/api) |
+| api | `npm run build` / `npm run start:prod` | build e API de produção (`dist/apps/server/src/main.js`) |
+| api | `npm run typecheck` / `npm run format` | checagem de tipos / Prettier |
 | api | `npm test` | testes unitários (Vitest) |
-| api | `npm run test:e2e` | testes do /api/health e da gravação de preços (precisa do Docker no ar) |
+| api | `npm run test:st` | system tests contra a API no ar (cada teste cria e apaga o próprio posto de teste) |
+| api | `npm run test:it` | testes de integração contra o banco local (precisa do Docker no ar) |
 | api | `npm run lint` | lint (oxlint) |
 | api | `npm run stations:import` | importa/atualiza os postos de Cuiabá/VG do OpenStreetMap |
 | api | `npm run anp:import` | importa o cadastro e os preços da ANP (o mesmo que o job diário) |
 | api | `npm run anp:history -- 6` | importa o histórico mensal da ANP (1 a 24 meses) para os gráficos |
-| api | `npm run migration:create -- src/database/migrations/NomeDaMudanca` | cria um arquivo de migration vazio para escrever o SQL |
+| api | `npm run migration:create -- NomeDaMudanca` | gera a migration a partir da diferença entre as entities e o banco local |
 | api | `npm run migration:run` / `migration:revert` | aplica / desfaz migrations |
 | web | `npm run dev` | app em modo desenvolvimento |
-| web | `npm run build` | type-check + build de produção |
+| web | `npm run build` | build de produção (`nuxt generate`, grava em `web/dist`) |
+| web | `npm run typecheck` | checagem de tipos (vue-tsc) |
 | web | `npm run test:unit` | testes (Vitest) |
-| web | `npm run lint` | oxlint + ESLint |
+| web | `npm run lint` | ESLint (regras do Nuxt) |
 
 ## Decisões
 
-- **Migrations, nunca `synchronize`**: o schema muda só por migration versionada, escrita
-  à mão em SQL. A primeira habilita o PostGIS, usado para buscar postos por raio.
-- **SQL direto, sem entidades do TypeORM**: as consultas usam PostGIS (`ST_DWithin`,
-  `DISTINCT ON`) e ficam mais claras em SQL. O TypeORM só abre a conexão e roda as
-  migrations; o schema está documentado nas próprias migrations.
-- **Mesma configuração na API e na CLI**: `database/typeorm.config.ts` é usado pelos dois.
+- **API no padrão do condominium-service**: uma pasta por ação HTTP (controller, DTO,
+  service, module e classe de resposta), regras compartilhadas em `domain/` e banco em
+  `libs/model/`. Detalhes em [api/README.md](api/README.md); documentação interativa em `/api`.
+- **Migrations, nunca `synchronize`**: o schema muda só por migration versionada, gerada a
+  partir das entities (`npm run migration:create`). A primeira habilita o PostGIS.
+- **Entities do TypeORM, consultas PostGIS em SQL**: as entities descrevem as tabelas (e
+  batem exatamente com o banco); as consultas com `ST_DWithin` e `DISTINCT ON` ficam em SQL,
+  que é mais claro para isso, e as simples usam o query builder.
+- **Mesma configuração na API e na CLI**: `libs/model/typeorm.config.ts` é usado pelos dois.
 - **Variáveis de ambiente validadas ao subir**: a API não inicia com configuração faltando.
 - **Redis fora não derruba a API**: o erro é logado e o `/api/health` responde 503.
 - **Mapa do OpenStreetMap**: livre, com atribuição; volume de uso moderado (ok para o projeto).
@@ -352,7 +378,7 @@ cd app && flutter test integration_test -d <emulador>   # fluxo completo num emu
   nunca rodam ao mesmo tempo. Uma falha da ANP é logada e não derruba a API.
 
 - **Regras de negócio só na API**: o ranking, a comparação e as médias são calculados no
-  back-end ([ranking.ts](api/src/insights/ranking.ts)); o site e o app só mostram. Assim os
+  back-end ([ranking-domain.service.ts](api/domain/ranking/ranking-domain.service.ts)); o site e o app só mostram. Assim os
   dois dão sempre o mesmo resultado.
 - **Redis como cache dos cálculos**: ranking (2 min), painel e médias (5 min). Cada chave
   leva a "versão" dos preços; quando entra preço novo (motorista ou ANP), a versão sobe e o
@@ -368,6 +394,7 @@ cd app && flutter test integration_test -d <emulador>   # fluxo completo num emu
 
 | Rota | O que faz |
 | --- | --- |
+| `GET /api` | documentação interativa (Swagger) de todas as rotas (JSON em `/api-json`) |
 | `GET /api/health` | status do banco e do Redis |
 | `POST /api/stations/:id/prices` | motorista informa um preço: `{ "fuel": "gasolina", "value": 6.49 }`. Um novo envio do mesmo combustível no mesmo dia substitui o anterior. Limite: 10 envios por minuto e 100 por dia, por IP |
 | `POST /api/stations/:id/ratings` | avaliação do posto: `{ "stars": 4 }` (1 a 5). Mesmo limite de envios |
@@ -389,6 +416,7 @@ cd app && flutter test integration_test -d <emulador>   # fluxo completo num emu
 | --- | --- | --- |
 | `DATABASE_URL`, `REDIS_URL` | — | banco e Redis |
 | `PORT` / `CORS_ORIGIN` | `3000` / `http://localhost:5173` | porta da API e origem do app web |
+| `ENABLE_SWAGGER` | `true` | documentação interativa em `/api` |
 | `ANP_IMPORT_ENABLED` | `false` | `true` liga a importação diária da ANP (06:00, horário de Cuiabá) |
 | `ANP_CSV_URLS` | vazio | URLs dos CSVs de preços, separadas por vírgula. Vazio: o importador procura os arquivos "últimas 4 semanas" na página de dados abertos da ANP (os nomes dos arquivos mudam, por isso não ficam fixos no código) |
 

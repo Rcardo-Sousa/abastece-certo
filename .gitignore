@@ -12,3 +12,10 @@ coverage/
 /.claude/
 # Flutter (o app/.gitignore cobre o resto)
 app/build/
+
+# Projetos de referência (padrões de código), não fazem parte deste repositório
+condominium-service/
+condominium-ui/
+
+# O projeto usa npm (package-lock.json)
+yarn.lock

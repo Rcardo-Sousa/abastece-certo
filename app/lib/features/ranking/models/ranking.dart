@@ -1,7 +1,7 @@
 import '../../../core/json/json_reader.dart';
 import '../../stations/models/station.dart';
 
-/// Um posto no ranking, com o custo real calculado pela API (ver api/src/insights/ranking.ts).
+/// Um posto no ranking, com o custo real calculado pela API (ver api/domain/ranking/ranking-domain.service.ts).
 class RankedStation extends StationSummary {
   const RankedStation({
     required super.id,

@@ -6,7 +6,7 @@
 
 adaptive
 
-Web app (Vue 3, mobile-first, used on phones and desktops) and a native Android app (Flutter). Both consume the same NestJS API.
+Web app (Nuxt 4 / Vue 3, mobile-first, used on phones and desktops) and a native Android app (Flutter). Both consume the same NestJS API.
 
 ## Users
 

@@ -1,0 +1,11 @@
+<section id="organizacao" class="dark">
+<p class="eyebrow">Organização do código</p>
+<h2>Cada parte segue um padrão</h2>
+<div class="grid3">
+<div class="card"><p class="tag">API · NestJS</p><h3>Uma pasta por rota</h3><p>Controller, DTO, service, módulo e resposta. Regras compartilhadas em domain/; documentação em /api.</p></div>
+<div class="card"><p class="tag">Site · Nuxt</p><h3>Uma pasta por tela</h3><p>Tela, store e rota juntas; um service por rota da API; componentes reaproveitáveis.</p></div>
+<div class="card"><p class="tag">App · Flutter</p><h3>MVVM</h3><p>Views desenham, ViewModels guardam o estado, Repositories e Services buscam os dados.</p></div>
+</div>
+<p class="note">Testes automatizados nas três partes, inclusive contra a API de verdade com dados de teste.</p>
+<aside>A API segue o padrão do projeto condominium-service e o site o do condominium-ui: quem abre uma pasta já sabe onde está cada coisa. Toda regra de negócio (ranking, médias, importação) fica na API; site e app só mostram. Detalhes em apresentacao/como-funciona.md e nos README de cada parte.</aside>
+</section>

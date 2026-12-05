@@ -1,14 +1,14 @@
 <section id="apis">
 <p class="eyebrow">APIs e dados gratuitos</p>
-<h2>Tudo sem custo para o projeto</h2>
+<h2>Tudo real e sem custo para o projeto</h2>
 <table>
 <tr><th>Fonte</th><th>Para quê</th><th>Observação</th></tr>
-<tr><td class="k">ANP · dados abertos</td><td>Preço de venda por posto (CSV)</td><td>Pesquisa por amostra, semanal</td></tr>
-<tr><td class="k">OpenStreetMap · Overpass</td><td>Localização dos postos (amenity=fuel)</td><td>Sem chave de API</td></tr>
-<tr><td class="k">Nominatim</td><td>Endereço → coordenadas</td><td>Limite de uso: poucas requisições</td></tr>
-<tr><td class="k">Leaflet + mapas OSM</td><td>Exibir o mapa no app</td><td>Biblioteca livre, com atribuição</td></tr>
-<tr><td class="k">OSRM</td><td>Distância e tempo até o posto</td><td>Servidor público de demonstração</td></tr>
+<tr><td class="k">ANP · levantamento de preços</td><td>Preço de venda por posto (CSV)</td><td>Amostra semanal; importado sozinho todo dia às 06:00</td></tr>
+<tr><td class="k">ANP · cadastro de revendedores</td><td>CNPJ, bandeira e coordenadas oficiais</td><td>Liga o preço da ANP ao posto do mapa</td></tr>
+<tr><td class="k">OpenStreetMap · Overpass</td><td>Postos e nome fantasia (amenity=fuel)</td><td>Sem chave de API</td></tr>
+<tr><td class="k">Nominatim</td><td>Busca de endereço no mapa</td><td>Uso moderado, com atribuição</td></tr>
+<tr><td class="k">Leaflet + mapas OSM</td><td>Exibir o mapa</td><td>Biblioteca livre, com atribuição</td></tr>
 </table>
 <p class="note">Preços informados pelos motoristas completam os dados da ANP.</p>
-<aside>A ANP é a fonte oficial, mas não cobre todos os postos e não é em tempo real; por isso os motoristas também atualizam preços. O OpenStreetMap fornece onde ficam os postos, e o OSRM calcula a distância para dizer se compensa ir.</aside>
+<aside>O CSV de preços da ANP tem o CNPJ, mas não a localização. O cadastro da ANP tem CNPJ e coordenadas: o importador liga cada posto da ANP ao posto do OpenStreetMap a até 100 metros e grava os preços pelo CNPJ. A ANP cobre cerca de 36 postos por semana, de mais de 200; por isso os motoristas também informam preços. A distância é calculada em linha reta pelo PostGIS, sem depender de servidor de rotas.</aside>
 </section>
