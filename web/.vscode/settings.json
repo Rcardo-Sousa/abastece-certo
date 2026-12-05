@@ -1,0 +1,13 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "nuxt.config.ts": "vitest.config.ts, eslint.config.mjs, tsconfig.json, .prettierrc.json, .prettierignore",
+    "package.json": "package-lock.json, .editorconfig, .gitattributes, .gitignore, .env.example",
+    "*.vue": "${capture}.store.ts, ${capture}.route.ts"
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
+}

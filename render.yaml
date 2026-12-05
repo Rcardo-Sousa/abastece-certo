@@ -1,4 +1,4 @@
-# Deploy 100% gratuito no Render: um único serviço (site Vue + API Nest) +
+# Deploy 100% gratuito no Render: um único serviço (site Nuxt + API Nest) +
 # Postgres no Neon (PostGIS) e Redis no Upstash (configurados no painel).
 # Docs: https://render.com/docs/free
 services:
@@ -10,17 +10,17 @@ services:
     buildCommand: |
       set -e
       cd api && npm ci --include=dev && npm run build
-      cd ../web && npm ci --include=dev && VITE_API_URL=/api npm run build
+      cd ../web && npm ci --include=dev && NUXT_PUBLIC_API_URL=/api npm run build
     startCommand: cd api && npm run start:prod
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
-        value: '22.18.0'
+        value: '22.23.4'
       - key: NODE_ENV
         value: production
       - key: ANP_IMPORT_ENABLED
         value: 'true'
-      # Em produção o site e a API estão no mesmo host (VITE_API_URL=/api).
+      # Em produção o site e a API estão no mesmo host (NUXT_PUBLIC_API_URL=/api).
       - key: CORS_ORIGIN
         sync: false
       - key: DATABASE_URL

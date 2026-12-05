@@ -1,0 +1,15 @@
+/*
+ * Ponto de entrada do CSS (registrado em nuxt.config.ts → css).
+ * Cada arquivo tem uma responsabilidade só:
+ *   fonts.css  fontes Barlow locais
+ *   theme.css  cores, fonte, raio e curva de animação (tokens do Tailwind)
+ *   base.css   html/body, foco, seleção, números tabulares
+ *   map.css    marcadores, agrupamentos e anéis do mapa (Leaflet)
+ */
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@import './fonts.css';
+@import './theme.css';
+@import './base.css';
+@import './map.css';

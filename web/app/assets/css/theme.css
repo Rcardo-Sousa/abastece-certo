@@ -1,0 +1,26 @@
+/* Tokens do Tailwind 4: viram classes como bg-laterite, text-ink-muted, rounded-(--radius-card). */
+
+/*
+ * Terra vermelha: casca em laterita, preço em capim dourado, economia em buriti,
+ * dado ausente ou velho em pedra, texto em tinta queimada sobre céu de meio-dia.
+ */
+@theme {
+  --color-laterite: #a3361e;
+  --color-laterite-deep: #7e2614;
+  --color-laterite-soft: #f6e1d9;
+  --color-gold: #e8a92a;
+  --color-gold-soft: #fbedc9;
+  --color-buriti: #2e6b45;
+  --color-buriti-soft: #dfece2;
+  --color-stone: #8a8580;
+  --color-stone-soft: #e1e6e9;
+  --color-ink: #1e1b18;
+  --color-ink-muted: #5b554f;
+  --color-ground: #edf2f5;
+  --color-surface: #ffffff;
+  --color-line: #d3dbe0;
+  --color-danger: #9f1d3a;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --radius-card: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

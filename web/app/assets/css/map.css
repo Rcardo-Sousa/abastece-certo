@@ -1,0 +1,131 @@
+/* ---------- Mapa (Leaflet) ---------- */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-stone-soft);
+}
+
+/* O mapa é o chão, não o assunto: cinza claro, para o preço ser o que se vê primeiro. */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.92) brightness(1.04);
+}
+
+.leaflet-control-attribution {
+  font-size: 11px;
+  background: rgb(255 255 255 / 0.85) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: var(--color-ink) !important;
+}
+
+/* Preço no marcador: pílula de capim dourado; a mais barata da tela em buriti. */
+.pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 7px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font: 700 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgb(30 27 24 / 0.25);
+  transform: translate(-50%, -50%);
+  transition: transform 160ms var(--ease-out);
+}
+.pin--best {
+  background: var(--color-buriti);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+.pin--none {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: var(--color-stone-soft);
+  border-color: var(--color-stone);
+  box-shadow: none;
+}
+.pin--selected {
+  outline: 3px solid var(--color-laterite);
+  outline-offset: 2px;
+}
+.leaflet-marker-icon:hover .pin {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Agrupamento: o menor preço do grupo e, num selo, quantos postos tem. */
+.cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 2px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font: 700 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 4px rgb(30 27 24 / 0.25);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.cluster b {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-laterite);
+  color: #fff;
+  font-size: 11px;
+}
+.cluster--none {
+  padding: 2px;
+  background: var(--color-stone-soft);
+  border-color: var(--color-stone);
+}
+.cluster--none b {
+  background: var(--color-stone);
+}
+
+/* Curvas de nível: anéis de distância em volta do motorista. */
+.ring-label {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--color-laterite);
+  color: #fff;
+  font: 700 11px/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.user-dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1f5fbf;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+}
+
+/* Os anéis chegam quando a referência assenta: um único momento de movimento no mapa. */
+.contour-ring {
+  animation: ring-in 420ms var(--ease-out);
+}
+@keyframes ring-in {
+  from {
+    opacity: 0.15;
+  }
+}
