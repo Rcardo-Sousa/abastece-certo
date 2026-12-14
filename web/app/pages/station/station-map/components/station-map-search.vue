@@ -5,7 +5,7 @@ import type { StationSummary } from '~/services/station/station.model'
 import { stationsSearchService } from '~/services/station/stations-search.service'
 import useStationMapStore from '../station-map.store'
 
-/** Busca por posto (nome, bandeira, endereço) e por endereço (Nominatim), com debounce. */
+/** Busca por posto (nome, bandeira, endereço) e por endereço (Photon/OpenStreetMap), com debounce. */
 const store = useStationMapStore()
 
 const text = ref('')
@@ -23,7 +23,7 @@ const options = computed<SearchOption[]>(() => [
 ])
 const hasQuery = computed(() => text.value.trim().length >= 2)
 
-// Espera o motorista parar de digitar: o Nominatim pede no máximo 1 busca por segundo.
+// Espera o motorista parar de digitar: o Photon é gratuito e pede uso moderado.
 const search = debounce(async (query: string) => {
   controller = new AbortController()
   const { signal } = controller
@@ -143,7 +143,7 @@ function onKey(event: KeyboardEvent) {
             <span class="block text-sm text-ink-muted">Endereço</span>
           </span>
         </button>
-        <p v-if="places.length" class="px-4 pt-1 pb-2 text-xs text-ink-muted">Endereços: © OpenStreetMap (Nominatim)</p>
+        <p v-if="places.length" class="px-4 pt-1 pb-2 text-xs text-ink-muted">Endereços: © OpenStreetMap (Photon)</p>
       </template>
     </div>
   </div>

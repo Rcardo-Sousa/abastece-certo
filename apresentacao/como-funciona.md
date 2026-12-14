@@ -36,7 +36,7 @@ Tudo gratuito e real; nada é inventado.
 | **ANP: cadastro de revendedores** (API pública) | CNPJ, bandeira, endereço e coordenadas oficiais de cada posto | junto com a importação de preços |
 | **ANP: levantamento de preços** (CSV, dados abertos) | Preço por posto, uma amostra por semana | **sozinho, todo dia às 06:00** |
 | **Motoristas** | Preço visto na bomba e avaliação | pelo app, a qualquer hora |
-| **Nominatim** (OpenStreetMap) | Buscar endereço na caixa de busca do mapa | direto do site |
+| **Photon** (OpenStreetMap) | Buscar endereço na caixa de busca do mapa | direto do site |
 
 **O desafio dos dados:** o CSV de preços da ANP tem o CNPJ do posto, mas não a localização. O
 cadastro da ANP tem CNPJ **e** coordenadas. Então o importador:

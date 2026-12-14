@@ -5,7 +5,7 @@ export type RequestMethod = 'get' | 'post' | 'patch' | 'delete'
 
 export interface RequestOptions {
   method?: RequestMethod
-  /** Outro servidor (ex.: Nominatim). Padrão: a API do projeto (runtimeConfig.public.apiUrl). */
+  /** Outro servidor (ex.: Photon). Padrão: a API do projeto (runtimeConfig.public.apiUrl). */
   baseUrl?: string
   headers?: Record<string, string>
   /** Cancela a requisição (ex.: o usuário digitou de novo antes da resposta chegar). */
