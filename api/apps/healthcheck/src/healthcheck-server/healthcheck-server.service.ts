@@ -2,8 +2,11 @@ import { CACHE_MANAGER, type Cache } from '@nestjs/cache-manager';
 import { Inject, Injectable } from '@nestjs/common';
 import { HealthCheckService, HealthIndicatorService, TypeOrmHealthIndicator } from '@nestjs/terminus';
 
-/** Tempo máximo de cada verificação. O Upstash fica nos EUA: a primeira conexão TLS pode passar disso. */
-const CHECK_TIMEOUT_MS = 1500;
+/**
+ * Tempo máximo de cada verificação. Neon e Upstash ficam nos EUA e fecham conexões ociosas:
+ * reabrir (TCP + TLS + autenticação) a partir do Brasil leva 1,5–2,5 s. Com 1,5 s a rota dava 503 falso.
+ */
+const CHECK_TIMEOUT_MS = 5000;
 
 @Injectable()
 export class HealthcheckServerService {
